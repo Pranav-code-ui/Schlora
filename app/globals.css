@@ -1,26 +1,218 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================
+   LUMINA LEARNING — SCHLORA DESIGN SYSTEM
+   ============================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* --- Fonts --- */
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* --- Background & Surface --- */
+  --color-background:                 #f8f9ff;
+  --color-surface:                    #f8f9ff;
+  --color-surface-dim:                #cbdbf5;
+  --color-surface-bright:             #f8f9ff;
+  --color-surface-container-lowest:   #ffffff;
+  --color-surface-container-low:      #eff4ff;
+  --color-surface-container:          #e5eeff;
+  --color-surface-container-high:     #dce9ff;
+  --color-surface-container-highest:  #d3e4fe;
+  --color-surface-variant:            #d3e4fe;
+  --color-surface-tint:               #494bd6;
+
+  /* --- Text --- */
+  --color-on-background:      #0b1c30;
+  --color-on-surface:         #0b1c30;
+  --color-on-surface-variant: #464554;
+  --color-outline:            #767586;
+  --color-outline-variant:    #c7c4d7;
+
+  /* --- Primary — Deep Indigo --- */
+  --color-primary:                  #4648d4;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #6063ee;
+  --color-on-primary-container:     #fffbff;
+  --color-primary-fixed:            #e1e0ff;
+  --color-primary-fixed-dim:        #c0c1ff;
+  --color-on-primary-fixed:         #07006c;
+  --color-on-primary-fixed-variant: #2f2ebe;
+  --color-inverse-primary:          #c0c1ff;
+
+  /* --- Secondary — Violet (AI elements) --- */
+  --color-secondary:                  #6b38d4;
+  --color-on-secondary:               #ffffff;
+  --color-secondary-container:        #8455ef;
+  --color-on-secondary-container:     #fffbff;
+  --color-secondary-fixed:            #e9ddff;
+  --color-secondary-fixed-dim:        #d0bcff;
+  --color-on-secondary-fixed:         #23005c;
+  --color-on-secondary-fixed-variant: #5516be;
+
+  /* --- Tertiary — Amber (warnings/streaks) --- */
+  --color-tertiary:                  #904900;
+  --color-on-tertiary:               #ffffff;
+  --color-tertiary-container:        #b55d00;
+  --color-on-tertiary-container:     #fffbff;
+  --color-tertiary-fixed:            #ffdcc5;
+  --color-tertiary-fixed-dim:        #ffb783;
+  --color-on-tertiary-fixed:         #301400;
+  --color-on-tertiary-fixed-variant: #703700;
+
+  /* --- Error --- */
+  --color-error:              #ba1a1a;
+  --color-on-error:           #ffffff;
+  --color-error-container:    #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* --- Inverse --- */
+  --color-inverse-surface:    #213145;
+  --color-inverse-on-surface: #eaf1ff;
+
+  /* --- Spacing Tokens --- */
+  --spacing-unit:               8px;
+  --spacing-gutter:             20px;
+  --spacing-stack-sm:           12px;
+  --spacing-stack-md:           24px;
+  --spacing-stack-lg:           48px;
+  --spacing-container-padding:  24px;
+
+  /* --- Border Radius --- */
+  --radius-sm:   0.25rem;
+  --radius:      0.5rem;
+  --radius-md:   0.75rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #f8f9ff;
+    color: #0b1c30;
+    font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =============================================
+   SCHLORA COMPONENT UTILITIES
+   ============================================= */
+
+/* Material Icons */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
 }
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Font helpers */
+.font-jakarta { font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; }
+.font-lexend  { font-family: var(--font-lexend),  ui-sans-serif, system-ui, sans-serif; }
+
+/* Shadows */
+.tinted-shadow    { box-shadow: 0px 10px 30px rgba(99, 102, 241, 0.05); }
+.tinted-shadow-lg { box-shadow: 0px 20px 50px rgba(99, 102, 241, 0.08); }
+.tinted-shadow-hdr{ box-shadow: 0px 4px  20px rgba(99, 102, 241, 0.03); }
+
+/* Buttons */
+.btn-gradient {
+  background: linear-gradient(135deg, #4648d4 0%, #6b38d4 100%);
+  box-shadow: 0 4px 0 #2f2ebe;
+  transition: all 0.15s ease;
+}
+.btn-gradient:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2f2ebe;
+}
+.squishy:active { transform: scale(0.98); }
+
+/* AI Coach Bubble */
+.coach-bubble {
+  position: relative;
+  border-left: 4px solid #6b38d4;
+}
+.coach-bubble-tail::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 20px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 12px solid #ffffff;
+}
+
+/* Chat messages */
+.msg-ai {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  border-top-left-radius: 0;
+}
+.msg-user {
+  background: linear-gradient(135deg, #4648d4 0%, #6b38d4 100%);
+  color: #ffffff;
+  border-radius: 1rem;
+  border-top-right-radius: 0;
+  box-shadow: 0px 4px 12px rgba(70, 72, 212, 0.15);
+}
+
+/* Progress bar shimmer */
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Decorative background blobs */
+.blob-primary {
+  background: #4648d4;
+  opacity: 0.05;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.blob-secondary {
+  background: #6b38d4;
+  opacity: 0.05;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Custom thin scrollbar */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #d3e4fe; border-radius: 10px; }
